@@ -12,7 +12,7 @@
 | Famille de modèle | Gradient boosting (scikit-learn, grille manuelle : learning_rate 0,05, profondeur 2) |
 | Choix du candidat | meilleure PR-AUC en validation parmi la grille (18 exécutions) et FLAML |
 | Date d'entraînement | 6 décembre 2026 (exécution MLflow `c273933674004d009e15c3612c6998ef`) |
-| Équipe | [binôme] — module MLOps, EMSI, 2026-2027 |
+| Équipe | Moumen Doae Malak et Laachir Haddi — module MLOps, EMSI, 2026-2027 |
 
 ## 2. Usage prévu
 
@@ -82,6 +82,8 @@ de l'autre, l'écart de ciblage reflète une différence réelle de comportement
 Comme le score sert à **offrir un avantage** (et non à refuser un service), être plus ciblé n'est pas
 défavorable au client. Nous **gardons** les variables sensibles : les retirer ne supprimerait pas
 l'information (elle passe par les proxys, notamment le type d'internet) et rendrait l'écart moins visible.
+Vérification : le même modèle réentraîné sans `SeniorCitizen` donne un écart de ciblage de 0,071 (contre 0,076)
+et une PR-AUC de 0,660 (contre 0,658) ; l'écart ne disparaît pas.
 L'écart est recalculé à chaque réentraînement (étape `expliquer` du pipeline).
 
 ## 7. Limites connues

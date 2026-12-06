@@ -1,6 +1,6 @@
 # Projet 18 — Prévision de l'attrition chez un opérateur télécom
 
-Module MLOps (Déploiement d'applications intelligentes) — EMSI, 2026-2027 — binôme : _à compléter_.
+Module MLOps (Déploiement d'applications intelligentes) — EMSI, 2026-2027 — binôme : Moumen Doae Malak et Laachir Haddi.
 
 Chaque mois, le système classe les clients selon leur risque de résiliation et désigne ceux qu'il est
 le plus rentable de cibler avec une offre de rétention, dans la limite d'un budget. Le modèle est servi
