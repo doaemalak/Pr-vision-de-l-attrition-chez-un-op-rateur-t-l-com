@@ -25,3 +25,4 @@ reports/flaml.log
 reports/ciblage_*.csv
 reports/alertes.log
 web_django/db.sqlite3
+nodered/.userdir/

@@ -1,0 +1,499 @@
+{
+  "k_budget_test": 100,
+  "scenarios": 60,
+  "scenarios_rentables": 53,
+  "scenarios_ou_le_modele_bat_le_naif": 55,
+  "acceptation_minimale_rentable": 0.09,
+  "k_optimal_par_acceptation": {
+    "0.2": 430,
+    "0.3": 510,
+    "0.4": 760
+  },
+  "gain_optimal_par_acceptation": {
+    "0.2": 5425.6,
+    "0.3": 12809.67,
+    "0.4": 20513.94
+  },
+  "grille": [
+    {
+      "acceptation": 0.1,
+      "cout_offre": 10,
+      "marge": 0.2,
+      "gain_modele": 546.25,
+      "gain_naif": -1192.66,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 10,
+      "marge": 0.3,
+      "gain_modele": 1319.37,
+      "gain_naif": -789.0,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 10,
+      "marge": 0.4,
+      "gain_modele": 2092.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 20,
+      "marge": 0.2,
+      "gain_modele": -453.75,
+      "gain_naif": -1192.66,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 20,
+      "marge": 0.3,
+      "gain_modele": 319.37,
+      "gain_naif": -789.0,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 20,
+      "marge": 0.4,
+      "gain_modele": 1092.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 30,
+      "marge": 0.2,
+      "gain_modele": -1453.75,
+      "gain_naif": -1192.66,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 30,
+      "marge": 0.3,
+      "gain_modele": -680.63,
+      "gain_naif": -789.0,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 30,
+      "marge": 0.4,
+      "gain_modele": 92.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 40,
+      "marge": 0.2,
+      "gain_modele": -2453.75,
+      "gain_naif": -1192.66,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 40,
+      "marge": 0.3,
+      "gain_modele": -1680.63,
+      "gain_naif": -789.0,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.1,
+      "cout_offre": 40,
+      "marge": 0.4,
+      "gain_modele": -907.5,
+      "gain_naif": -385.33,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 10,
+      "marge": 0.2,
+      "gain_modele": 2092.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 10,
+      "marge": 0.3,
+      "gain_modele": 3638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 10,
+      "marge": 0.4,
+      "gain_modele": 5184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 20,
+      "marge": 0.2,
+      "gain_modele": 1092.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 20,
+      "marge": 0.3,
+      "gain_modele": 2638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 20,
+      "marge": 0.4,
+      "gain_modele": 4184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 30,
+      "marge": 0.2,
+      "gain_modele": 92.5,
+      "gain_naif": -385.33,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 30,
+      "marge": 0.3,
+      "gain_modele": 1638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 30,
+      "marge": 0.4,
+      "gain_modele": 3184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 40,
+      "marge": 0.2,
+      "gain_modele": -907.5,
+      "gain_naif": -385.33,
+      "rentable": false
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 40,
+      "marge": 0.3,
+      "gain_modele": 638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.2,
+      "cout_offre": 40,
+      "marge": 0.4,
+      "gain_modele": 2184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 10,
+      "marge": 0.2,
+      "gain_modele": 3638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 10,
+      "marge": 0.3,
+      "gain_modele": 5958.12,
+      "gain_naif": 1633.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 10,
+      "marge": 0.4,
+      "gain_modele": 8277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 20,
+      "marge": 0.2,
+      "gain_modele": 2638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 20,
+      "marge": 0.3,
+      "gain_modele": 4958.12,
+      "gain_naif": 1633.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 20,
+      "marge": 0.4,
+      "gain_modele": 7277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 30,
+      "marge": 0.2,
+      "gain_modele": 1638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 30,
+      "marge": 0.3,
+      "gain_modele": 3958.12,
+      "gain_naif": 1633.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 30,
+      "marge": 0.4,
+      "gain_modele": 6277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 40,
+      "marge": 0.2,
+      "gain_modele": 638.74,
+      "gain_naif": 422.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 40,
+      "marge": 0.3,
+      "gain_modele": 2958.12,
+      "gain_naif": 1633.01,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.3,
+      "cout_offre": 40,
+      "marge": 0.4,
+      "gain_modele": 5277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 10,
+      "marge": 0.2,
+      "gain_modele": 5184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 10,
+      "marge": 0.3,
+      "gain_modele": 8277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 10,
+      "marge": 0.4,
+      "gain_modele": 11369.98,
+      "gain_naif": 4458.69,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 20,
+      "marge": 0.2,
+      "gain_modele": 4184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 20,
+      "marge": 0.3,
+      "gain_modele": 7277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 20,
+      "marge": 0.4,
+      "gain_modele": 10369.98,
+      "gain_naif": 4458.69,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 30,
+      "marge": 0.2,
+      "gain_modele": 3184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 30,
+      "marge": 0.3,
+      "gain_modele": 6277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 30,
+      "marge": 0.4,
+      "gain_modele": 9369.98,
+      "gain_naif": 4458.69,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 40,
+      "marge": 0.2,
+      "gain_modele": 2184.99,
+      "gain_naif": 1229.34,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 40,
+      "marge": 0.3,
+      "gain_modele": 5277.49,
+      "gain_naif": 2844.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.4,
+      "cout_offre": 40,
+      "marge": 0.4,
+      "gain_modele": 8369.98,
+      "gain_naif": 4458.69,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 10,
+      "marge": 0.2,
+      "gain_modele": 6731.24,
+      "gain_naif": 2036.68,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 10,
+      "marge": 0.3,
+      "gain_modele": 10596.86,
+      "gain_naif": 4055.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 10,
+      "marge": 0.4,
+      "gain_modele": 14462.48,
+      "gain_naif": 6073.36,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 20,
+      "marge": 0.2,
+      "gain_modele": 5731.24,
+      "gain_naif": 2036.68,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 20,
+      "marge": 0.3,
+      "gain_modele": 9596.86,
+      "gain_naif": 4055.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 20,
+      "marge": 0.4,
+      "gain_modele": 13462.48,
+      "gain_naif": 6073.36,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 30,
+      "marge": 0.2,
+      "gain_modele": 4731.24,
+      "gain_naif": 2036.68,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 30,
+      "marge": 0.3,
+      "gain_modele": 8596.86,
+      "gain_naif": 4055.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 30,
+      "marge": 0.4,
+      "gain_modele": 12462.48,
+      "gain_naif": 6073.36,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 40,
+      "marge": 0.2,
+      "gain_modele": 3731.24,
+      "gain_naif": 2036.68,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 40,
+      "marge": 0.3,
+      "gain_modele": 7596.86,
+      "gain_naif": 4055.02,
+      "rentable": true
+    },
+    {
+      "acceptation": 0.5,
+      "cout_offre": 40,
+      "marge": 0.4,
+      "gain_modele": 11462.48,
+      "gain_naif": 6073.36,
+      "rentable": true
+    }
+  ]
+}

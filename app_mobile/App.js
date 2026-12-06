@@ -68,7 +68,12 @@ export default function App() {
     try {
       const r = await evaluer(API, nom || 'Client sans nom', client);
       if (r.enAttente) setMessage(`Hors ligne : demande mise en attente, envoi au retour du réseau. (${r.message})`);
-      else setResultat(r.resultat);
+      else {
+        setResultat(r.resultat);
+        // le service repond de nouveau : on vide aussi la file (cas d'une API arretee sans coupure reseau)
+        const n = await envoyerFileAttente(API);
+        if (n > 0) setMessage(`${n} demande(s) en attente envoyée(s).`);
+      }
     } catch (e) {
       setErreur(e.message);
     } finally {

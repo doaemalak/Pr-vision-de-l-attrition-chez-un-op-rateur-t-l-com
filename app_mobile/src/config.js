@@ -1,9 +1,13 @@
-// Adresse et cle de l'API : le seul fichier qui change selon l'endroit ou tourne l'application.
-//   navigateur du poste (npm run web) : http://localhost:8000
-//   emulateur Android                 : http://10.0.2.2:8000
-//   telephone sur le meme wifi        : http://IP_DU_POSTE:8000
-// La cle doit etre identique a API_KEY du fichier .env de l'API.
-export const API = { url: 'http://localhost:8000', cle: 'changez-moi-cle-secrete' };
+// Adresse et cle de l'API, lues dans app_mobile/.env (fichier jamais versionne, comme le .env de l'API) :
+//   EXPO_PUBLIC_API_URL=http://localhost:8000      navigateur du poste (npx expo start --web)
+//   EXPO_PUBLIC_API_URL=http://10.0.2.2:8000       emulateur Android
+//   EXPO_PUBLIC_API_URL=http://IP_DU_POSTE:8000    telephone sur le meme wifi (Expo Go)
+//   EXPO_PUBLIC_API_KEY=...                        identique a API_KEY du .env de l'API
+// Redemarrer « npx expo start » apres toute modification du .env.
+export const API = {
+  url: process.env.EXPO_PUBLIC_API_URL ?? 'http://localhost:8000',
+  cle: process.env.EXPO_PUBLIC_API_KEY ?? '',
+};
 
 // Champs que le conseiller ne saisit pas : valeurs les plus frequentes du jeu de donnees.
 // Ils restent modifiables ici ; l'API exige les 19 variables du modele.

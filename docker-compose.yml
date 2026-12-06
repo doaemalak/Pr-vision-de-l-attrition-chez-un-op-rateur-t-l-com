@@ -6,12 +6,13 @@ services:
       dockerfile: api/Dockerfile
     image: churn-api:1.0
     ports:
-      - "8000:8000"
+      - "${PORT_API:-8000}:8000"                     # PORT_API=8001 si le port 8000 est deja pris
     env_file: .env                                   # API_KEY, ORIGINES_WEB (jamais dans l'image)
     environment:
       MODELE_URI: models:/telco-churn@champion       # champion lu dans le registre MLflow
       MLFLOW_TRACKING_URI: http://host.docker.internal:5000
       JOURNAL_PREDICTIONS: /app/logs/predictions.jsonl
+      LIMITE_PAR_MINUTE: ${LIMITE_PAR_MINUTE:-120}      # 100000 uniquement pour mesurer la latence
     volumes:
       - ./logs:/app/logs                             # journal de predictions conserve sur le poste
     restart: unless-stopped

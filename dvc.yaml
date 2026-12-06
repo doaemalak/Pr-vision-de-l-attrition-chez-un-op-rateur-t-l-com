@@ -51,3 +51,14 @@ stages:
     plots:
       - reports/importance_shap.png:
           cache: false
+
+  sensibilite:                                   # gain net selon les hypotheses economiques
+    cmd: python -m src.sensibilite
+    deps: [src/sensibilite.py, src/gain.py, models/model.joblib, data/prepare]
+    params: [campagne]
+    metrics:
+      - reports/sensibilite.json:
+          cache: false
+    plots:
+      - reports/sensibilite_gain.png:
+          cache: false

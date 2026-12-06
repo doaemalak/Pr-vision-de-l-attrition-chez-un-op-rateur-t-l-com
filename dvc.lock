@@ -230,3 +230,41 @@ stages:
       hash: md5
       md5: f48fedb355b00c9794127156d449b55d
       size: 50211
+  sensibilite:
+    cmd: python -m src.sensibilite
+    deps:
+    - path: data/prepare
+      hash: md5
+      md5: df29941c452af56dcb8d546d72007f64.dir
+      size: 893059
+      nfiles: 3
+    - path: models/model.joblib
+      hash: md5
+      md5: 48c6e911f391a57fa87941c0e63a0bb0
+      size: 93108
+    - path: src/gain.py
+      hash: md5
+      md5: 85b333e3540dbe9cb0d722597bd6cdd5
+      size: 2294
+    - path: src/sensibilite.py
+      hash: md5
+      md5: 8f00ac33631d3b95c0d32eed408fdd66
+      size: 4740
+    params:
+      params.yaml:
+        campagne:
+          budget: 10000
+          clients_base: 7043
+          cout_offre: 20
+          taux_marge: 0.3
+          duree_mois: 12
+          taux_acceptation: 0.3
+    outs:
+    - path: reports/sensibilite.json
+      hash: md5
+      md5: 8cd7b79e62ed14ade8e657919b1a9e78
+      size: 10694
+    - path: reports/sensibilite_gain.png
+      hash: md5
+      md5: b9acb03f5bd8f62fb4cf00913436c556
+      size: 102994
