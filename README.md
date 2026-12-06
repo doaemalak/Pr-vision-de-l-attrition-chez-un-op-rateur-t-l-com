@@ -139,6 +139,8 @@ python -m src.simuler_derive --envoyer normal      # lot normal -> journal de l'
 python -m src.simuler_derive --envoyer atypique    # factures +25 %, contrats mensuels -> dérive
 python nodered/construire_flux.py                  # Node-RED lancé : alerte toutes les 60 s -> reports/alertes.log
 python flows/flux_mensuel.py --clients data/simulation/mois_atypique.csv   # Prefect : scoring, dérive, dvc repro, promotion
+python flows/flux_mensuel.py --clients data/simulation/mois_normal.csv --forcer-reentrainement   # nouvelle version même sans dérive
+python -m src.promouvoir                           # challenger -> champion si son gain >= celui du champion
 python -m src.retour_arriere                       # champion = version précédente
 Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8000/v1/admin/recharger -Headers @{"X-API-Key"=$env:API_KEY}
 ```

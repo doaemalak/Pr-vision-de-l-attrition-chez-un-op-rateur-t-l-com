@@ -63,7 +63,11 @@ def controler_derive() -> dict:
 
 
 @task(retries=2, retry_delay_seconds=30)
-def reentrainer() -> str:
+def reentrainer(forcer: bool = False) -> str:
+    # dvc ne rejoue que les etapes dont les donnees, le code ou les parametres ont change.
+    # forcer : reevalue le candidat et l'enregistre comme nouvelle version (demo promotion / retour arriere)
+    if forcer:
+        get_run_logger().info(executer([sys.executable, "-m", "dvc", "repro", "-f", "-s", "evaluer"])[-800:])
     sortie = executer([sys.executable, "-m", "dvc", "repro"])     # le dvc du meme environnement
     get_run_logger().info(sortie[-800:])
     return "pipeline rejoue"
@@ -89,7 +93,7 @@ def campagne_mensuelle(clients: str, forcer_reentrainement: bool = False):
     scorer(clients)
     rapport = controler_derive()
     if rapport["alerte"] or forcer_reentrainement:
-        reentrainer()
+        reentrainer(forcer_reentrainement)
         if "PROMU" in promouvoir():
             recharger_api()
     else:

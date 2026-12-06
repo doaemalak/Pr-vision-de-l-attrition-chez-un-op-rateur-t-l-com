@@ -1,19 +1,19 @@
 {
   "meilleur_estimateur": "rf",
   "config": {
-    "n_estimators": 17,
-    "max_features": 0.16347742013280217,
-    "max_leaves": 51,
-    "criterion": "entropy"
+    "n_estimators": 54,
+    "max_features": 0.11013125964579158,
+    "max_leaves": 14,
+    "criterion": "gini"
   },
-  "essais_temps_s": 0.04,
-  "pr_auc": 0.643,
-  "roc_auc": 0.8335,
-  "rappel_05": 0.492,
-  "f1_05": 0.5759,
-  "gain_net": 5153.7,
-  "rappel_k": 0.2112,
-  "precision_k": 0.79,
+  "essais_temps_s": 0.19,
+  "pr_auc": 0.6312,
+  "roc_auc": 0.8336,
+  "rappel_05": 0.3396,
+  "f1_05": 0.4585,
+  "gain_net": 4794.6,
+  "rappel_k": 0.2032,
+  "precision_k": 0.76,
   "k": 100,
-  "seuil_budget": 0.6507
+  "seuil_budget": 0.5925
 }

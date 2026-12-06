@@ -10,7 +10,7 @@
   "seuil_budget": 0.6676,
   "famille": "gradient_boosting",
   "origine": "grille",
-  "version": "1",
+  "version": "2",
   "reference_pr_auc": 0.6286,
   "reference_gain_net": 4587.57,
   "gain_naif": 1633.01
