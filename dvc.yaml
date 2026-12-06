@@ -1,0 +1,53 @@
+stages:
+  preparer:
+    cmd: python -m src.preparer
+    deps: [src/preparer.py, src/commun.py, data/raw/Telco-Customer-Churn.csv]
+    params: [preparation, donnees]
+    outs: [data/prepare]
+    metrics:
+      - reports/donnees.json:
+          cache: false
+
+  entrainer:                                     # grille : 18 executions MLflow
+    cmd: python -m src.entrainer
+    deps: [src/entrainer.py, src/modelisation.py, src/gain.py, data/prepare]
+    params: [entrainement, campagne]
+    outs: [models/manuel.joblib]
+    metrics:
+      - reports/entrainement.json:
+          cache: false
+
+  automl:                                        # FLAML, compare a la grille
+    cmd: python -m src.automl
+    deps: [src/automl.py, src/modelisation.py, data/prepare]
+    params: [automl, campagne]
+    outs: [models/automl.joblib]
+    metrics:
+      - reports/automl.json:
+          cache: false
+
+  evaluer:                                       # test utilise une seule fois + registre MLflow (challenger)
+    cmd: python -m src.evaluer
+    deps: [src/evaluer.py, models/manuel.joblib, models/automl.joblib, data/prepare]
+    params: [campagne, mlflow]
+    outs:
+      - models/model.joblib
+      - models/reference.csv
+      - models/infos.json:
+          cache: false
+    metrics:
+      - reports/metrics.json:
+          cache: false
+
+  expliquer:                                     # SHAP global + Fairlearn + proxys
+    cmd: python -m src.expliquer
+    deps: [src/expliquer.py, src/explication.py, models/model.joblib, models/reference.csv]
+    params: [equite, campagne]
+    metrics:
+      - reports/equite.json:
+          cache: false
+      - reports/explicabilite.json:
+          cache: false
+    plots:
+      - reports/importance_shap.png:
+          cache: false

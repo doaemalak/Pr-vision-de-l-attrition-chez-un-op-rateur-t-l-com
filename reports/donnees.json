@@ -1,0 +1,7 @@
+{
+  "lignes": 7043,
+  "taux_churn": 0.2654,
+  "train": 4225,
+  "validation": 1409,
+  "test": 1409
+}

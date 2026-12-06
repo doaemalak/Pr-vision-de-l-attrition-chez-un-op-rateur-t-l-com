@@ -1,0 +1,232 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python -m src.preparer
+    deps:
+    - path: data/raw/Telco-Customer-Churn.csv
+      hash: md5
+      md5: 3b0bfab28a8101b4e4fdd08025a5c235
+      size: 970457
+    - path: src/commun.py
+      hash: md5
+      md5: 18ef80b1ebc248ace9b2f3abee0a4855
+      size: 1636
+    - path: src/preparer.py
+      hash: md5
+      md5: b72aecc306e25c47491cac318e89b960
+      size: 3102
+    params:
+      params.yaml:
+        donnees:
+          brut: data/raw/Telco-Customer-Churn.csv
+          prepare: data/prepare
+        preparation:
+          part_validation: 0.2
+          part_test: 0.2
+          random_state: 42
+    outs:
+    - path: data/prepare
+      hash: md5
+      md5: df29941c452af56dcb8d546d72007f64.dir
+      size: 893059
+      nfiles: 3
+    - path: reports/donnees.json
+      hash: md5
+      md5: e3b027fcbd0cccf6ae87188ecbb539da
+      size: 105
+  entrainer:
+    cmd: python -m src.entrainer
+    deps:
+    - path: data/prepare
+      hash: md5
+      md5: df29941c452af56dcb8d546d72007f64.dir
+      size: 893059
+      nfiles: 3
+    - path: src/entrainer.py
+      hash: md5
+      md5: 22f81a61abb92179f1c6809d2533ec52
+      size: 2967
+    - path: src/gain.py
+      hash: md5
+      md5: 85b333e3540dbe9cb0d722597bd6cdd5
+      size: 2294
+    - path: src/modelisation.py
+      hash: md5
+      md5: 3bdea97c124a4d158e3484aa1092f92f
+      size: 1787
+    params:
+      params.yaml:
+        campagne:
+          budget: 10000
+          clients_base: 7043
+          cout_offre: 20
+          taux_marge: 0.3
+          duree_mois: 12
+          taux_acceptation: 0.3
+        entrainement:
+          regression_logistique:
+            C:
+            - 0.01
+            - 0.1
+            - 1.0
+            - 10.0
+            class_weight:
+            - 
+            - balanced
+          foret_aleatoire:
+            n_estimators:
+            - 200
+            - 400
+            max_depth:
+            - 5
+            - 10
+            - 
+          gradient_boosting:
+            learning_rate:
+            - 0.05
+            - 0.1
+            max_depth:
+            - 2
+            - 3
+    outs:
+    - path: models/manuel.joblib
+      hash: md5
+      md5: d95288e905e4e252b99b2452927ed1dd
+      size: 92436
+    - path: reports/entrainement.json
+      hash: md5
+      md5: 0c2bdfa8047a4542264e31560f573421
+      size: 7385
+  automl:
+    cmd: python -m src.automl
+    deps:
+    - path: data/prepare
+      hash: md5
+      md5: df29941c452af56dcb8d546d72007f64.dir
+      size: 893059
+      nfiles: 3
+    - path: src/automl.py
+      hash: md5
+      md5: 80b1d551b2d0aca27dea9bd2f215418f
+      size: 2256
+    - path: src/modelisation.py
+      hash: md5
+      md5: 3bdea97c124a4d158e3484aa1092f92f
+      size: 1787
+    params:
+      params.yaml:
+        automl:
+          budget_secondes: 60
+          metrique: ap
+        campagne:
+          budget: 10000
+          clients_base: 7043
+          cout_offre: 20
+          taux_marge: 0.3
+          duree_mois: 12
+          taux_acceptation: 0.3
+    outs:
+    - path: models/automl.joblib
+      hash: md5
+      md5: 578cc97b3fe3f380f06ad13e78854437
+      size: 153858
+    - path: reports/automl.json
+      hash: md5
+      md5: 2625606223878243422fa96fb189df5f
+      size: 396
+  evaluer:
+    cmd: python -m src.evaluer
+    deps:
+    - path: data/prepare
+      hash: md5
+      md5: df29941c452af56dcb8d546d72007f64.dir
+      size: 893059
+      nfiles: 3
+    - path: models/automl.joblib
+      hash: md5
+      md5: 578cc97b3fe3f380f06ad13e78854437
+      size: 153858
+    - path: models/manuel.joblib
+      hash: md5
+      md5: d95288e905e4e252b99b2452927ed1dd
+      size: 92436
+    - path: src/evaluer.py
+      hash: md5
+      md5: ea6d8a3190efd14dd331102465524b39
+      size: 4632
+    params:
+      params.yaml:
+        campagne:
+          budget: 10000
+          clients_base: 7043
+          cout_offre: 20
+          taux_marge: 0.3
+          duree_mois: 12
+          taux_acceptation: 0.3
+        mlflow:
+          tracking_uri: http://127.0.0.1:5000
+          experience: telco-churn
+          modele_enregistre: telco-churn
+    outs:
+    - path: models/infos.json
+      hash: md5
+      md5: f976f7131f150910cc223dca8e5445a3
+      size: 191
+    - path: models/model.joblib
+      hash: md5
+      md5: 48c6e911f391a57fa87941c0e63a0bb0
+      size: 93108
+    - path: models/reference.csv
+      hash: md5
+      md5: 1c11ecdcc83ac51e0c52e0011270b742
+      size: 126316
+    - path: reports/metrics.json
+      hash: md5
+      md5: 6a2e0e775f8345144db7b0e08a984798
+      size: 368
+  expliquer:
+    cmd: python -m src.expliquer
+    deps:
+    - path: models/model.joblib
+      hash: md5
+      md5: 48c6e911f391a57fa87941c0e63a0bb0
+      size: 93108
+    - path: models/reference.csv
+      hash: md5
+      md5: 1c11ecdcc83ac51e0c52e0011270b742
+      size: 126316
+    - path: src/explication.py
+      hash: md5
+      md5: 31b90d0de4355e37ed379cff9a211938
+      size: 3246
+    - path: src/expliquer.py
+      hash: md5
+      md5: a1099cd35458a76c5d289c7296a447fb
+      size: 4081
+    params:
+      params.yaml:
+        campagne:
+          budget: 10000
+          clients_base: 7043
+          cout_offre: 20
+          taux_marge: 0.3
+          duree_mois: 12
+          taux_acceptation: 0.3
+        equite:
+          groupes:
+          - gender
+          - SeniorCitizen
+          ecart_max: 0.1
+    outs:
+    - path: reports/equite.json
+      hash: md5
+      md5: 0867b851ee3fb89358ad03622be92b0d
+      size: 1020
+    - path: reports/explicabilite.json
+      hash: md5
+      md5: c64a4ec4182e97879ee80ea774e6bcb3
+      size: 1302
+    - path: reports/importance_shap.png
+      hash: md5
+      md5: f48fedb355b00c9794127156d449b55d
+      size: 50211

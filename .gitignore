@@ -1,0 +1,27 @@
+# Secrets : jamais dans Git
+.env
+
+# Environnements et caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+node_modules/
+.expo/
+
+# Les donnees et modeles suivis par DVC sont ignores automatiquement (dvc add / dvc repro ecrivent
+# leurs propres .gitignore) ; les fichiers .dvc et dvc.lock, eux, vont dans Git.
+/data/simulation
+
+# MLflow local
+mlflow.db
+mlartifacts/
+mlruns/
+
+# Journaux et sorties volumineuses
+logs/
+reports/flaml.log
+reports/ciblage_*.csv
+reports/alertes.log
+web_django/db.sqlite3

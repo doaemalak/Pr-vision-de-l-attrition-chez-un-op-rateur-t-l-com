@@ -1,0 +1,24 @@
+{% extends "campagnes/base.html" %}
+{% block titre %}Surveillance du modèle{% endblock %}
+{% block contenu %}
+{% if derive %}
+<div class="carte {% if derive.alerte %}élevé{% else %}faible{% endif %}">
+  <h2 style="margin-top:0">{% if derive.alerte %}Alerte de dérive{% else %}Données stables{% endif %}</h2>
+  <p>{{ derive.message }}</p>
+  <p class="petit">{{ derive.observations }} requêtes analysées · score moyen {{ derive.score_moyen|default:"-" }}
+     · modèle {{ infos.nom }} version {{ infos.version }} ({{ infos.alias|default:"" }}, source {{ infos.source }})</p>
+</div>
+{% if derive.variables %}
+<div class="carte">
+  <h2 style="margin-top:0">Détail par variable (PSI : &gt; 0,2 = dérive)</h2>
+  <table>
+    <tr><th>Variable</th><th>PSI</th><th>p-valeur KS</th><th>Dérive</th></tr>
+    {% for nom, v in derive.variables.items %}
+      <tr><td>{{ nom }}</td><td>{{ v.psi }}</td><td>{{ v.ks_pvalue|default_if_none:"" }}</td>
+          <td>{% if v.derive %}<strong style="color:#C0392B">oui</strong>{% else %}non{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "campagnes/base.html" %}
+{% block titre %}Risque d'un client{% endblock %}
+{% block contenu %}
+{% if resultat %}
+<div class="carte {{ resultat.niveau }}">
+  <h2 style="margin-top:0">Risque de départ : {{ resultat.niveau }} ({{ resultat.fourchette }})</h2>
+  <p><strong>Principales raisons :</strong></p>
+  <ul>{% for f in resultat.facteurs %}<li>{{ f.phrase }}</li>{% endfor %}</ul>
+  <p class="petit">Modèle version {{ resultat.version_modele }} · requête {{ resultat.id_requete }}</p>
+</div>
+{% endif %}
+<form method="post" class="carte">
+  {% csrf_token %}
+  <h2 style="margin-top:0">Évaluer un client</h2>
+  <div class="grille">
+    {% for champ in form %}
+      <div>{{ champ.label_tag }}{{ champ }}{{ champ.errors }}</div>
+    {% endfor %}
+  </div>
+  <button type="submit">Évaluer le risque</button>
+</form>
+{% endblock %}

@@ -1,0 +1,17 @@
+{
+  "pr_auc": 0.6581,
+  "roc_auc": 0.8436,
+  "rappel_05": 0.4759,
+  "f1_05": 0.5554,
+  "gain_net": 4958.12,
+  "rappel_k": 0.2139,
+  "precision_k": 0.8,
+  "k": 100,
+  "seuil_budget": 0.6676,
+  "famille": "gradient_boosting",
+  "origine": "grille",
+  "version": "1",
+  "reference_pr_auc": 0.6286,
+  "reference_gain_net": 4587.57,
+  "gain_naif": 1633.01
+}

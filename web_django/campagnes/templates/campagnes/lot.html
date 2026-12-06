@@ -1,0 +1,29 @@
+{% extends "campagnes/base.html" %}
+{% block titre %}Campagne de rétention{% endblock %}
+{% block contenu %}
+<form method="post" enctype="multipart/form-data" class="carte">
+  {% csrf_token %}
+  <h2 style="margin-top:0">Préparer la campagne du mois</h2>
+  <div class="grille">
+    {% for champ in form %}<div>{{ champ.label_tag }}{{ champ }}{{ champ.errors }}</div>{% endfor %}
+  </div>
+  <button type="submit">Scorer et cibler</button>
+</form>
+{% if resultat %}
+<div class="carte">
+  <h2 style="margin-top:0">Résultat</h2>
+  <p><strong>{{ resultat.nb_cibles }}</strong> clients à contacter sur {{ resultat.nb_clients }}
+     (budget {{ resultat.budget|floatformat:0 }} $, seuil de score {{ resultat.seuil }}).</p>
+  <p>Gain net estimé de la campagne : <strong>{{ resultat.gain_estime|floatformat:0 }} $</strong>
+     <span class="petit">(hypothèses : marge 30 %, offre 20 $, acceptation 30 %, 12 mois)</span></p>
+  <p><a href="{% url 'ciblage' scoring.pk %}">Télécharger le fichier de ciblage (CSV)</a></p>
+  <table>
+    <tr><th>Rang</th><th>Ligne du fichier</th><th>Probabilité</th><th>Niveau</th></tr>
+    {% for c in resultat.cibles|slice:":50" %}
+      <tr><td>{{ c.rang }}</td><td>{{ c.index|add:2 }}</td><td>{{ c.probabilite }}</td><td>{{ c.niveau }}</td></tr>
+    {% endfor %}
+  </table>
+  <p class="petit">50 premiers affichés. Modèle version {{ resultat.version_modele }} · requête {{ resultat.id_requete }}</p>
+</div>
+{% endif %}
+{% endblock %}

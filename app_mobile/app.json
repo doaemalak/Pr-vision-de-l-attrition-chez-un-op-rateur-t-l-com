@@ -1,0 +1,9 @@
+{
+  "expo": {
+    "name": "Risque client",
+    "slug": "app-churn-conseiller",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light"
+  }
+}

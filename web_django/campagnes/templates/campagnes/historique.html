@@ -1,0 +1,21 @@
+{% extends "campagnes/base.html" %}
+{% block titre %}Historique{% endblock %}
+{% block contenu %}
+<div class="carte">
+  <h2 style="margin-top:0">Historique des scorings et des campagnes</h2>
+  <table>
+    <tr><th>Date</th><th>Type</th><th>Clients</th><th>Ciblés</th><th>Gain estimé</th><th>Risque</th><th>Modèle</th><th></th></tr>
+    {% for s in scorings %}
+      <tr>
+        <td>{{ s.date|date:"d/m/Y H:i" }}</td><td>{{ s.get_type_display }}</td><td>{{ s.nb_clients }}</td>
+        <td>{% if s.type == "lot" %}{{ s.nb_cibles }}{% endif %}</td>
+        <td>{% if s.gain_estime is not None %}{{ s.gain_estime|floatformat:0 }} ${% endif %}</td>
+        <td>{{ s.niveau }}</td><td>v{{ s.version_modele }}</td>
+        <td>{% if s.type == "lot" %}<a href="{% url 'ciblage' s.pk %}">CSV</a>{% endif %}</td>
+      </tr>
+    {% empty %}
+      <tr><td colspan="8">Aucun scoring pour l'instant.</td></tr>
+    {% endfor %}
+  </table>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+# Lancement : docker compose up --build   (le serveur MLflow tourne sur le poste, port 5000)
+services:
+  api:
+    build:
+      context: .
+      dockerfile: api/Dockerfile
+    image: churn-api:1.0
+    ports:
+      - "8000:8000"
+    env_file: .env                                   # API_KEY, ORIGINES_WEB (jamais dans l'image)
+    environment:
+      MODELE_URI: models:/telco-churn@champion       # champion lu dans le registre MLflow
+      MLFLOW_TRACKING_URI: http://host.docker.internal:5000
+      JOURNAL_PREDICTIONS: /app/logs/predictions.jsonl
+    volumes:
+      - ./logs:/app/logs                             # journal de predictions conserve sur le poste
+    restart: unless-stopped

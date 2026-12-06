@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Attrition clients{% endblock %}</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; background: #F2F5FB; color: #22304F; }
+    header { background: #1F3A5F; color: #fff; padding: 14px 24px; display: flex; gap: 24px; align-items: center; }
+    header strong { font-size: 18px; margin-right: auto; }
+    header a { color: #fff; text-decoration: none; opacity: .85; }
+    header a:hover { opacity: 1; text-decoration: underline; }
+    main { max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    .carte { background: #fff; border-radius: 8px; padding: 18px 22px; margin-bottom: 18px; box-shadow: 0 1px 3px #0001; }
+    .grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; }
+    label { font-weight: bold; font-size: 14px; display: block; margin-bottom: 4px; }
+    input, select { width: 100%; padding: 8px; border: 1px solid #C9D4EC; border-radius: 5px; box-sizing: border-box; }
+    button { background: #2E7D9A; color: #fff; border: 0; border-radius: 6px; padding: 11px 22px; font-size: 16px; cursor: pointer; margin-top: 14px; }
+    .erreur { background: #FDF1F0; border-left: 5px solid #C0392B; }
+    .faible { border-left: 6px solid #27AE60; } .moyen { border-left: 6px solid #E67E22; } .élevé { border-left: 6px solid #C0392B; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid #E3E9F3; }
+    th { background: #EAF2F7; }
+    .petit { color: #6B7791; font-size: 13px; }
+    .avertissement { font-size: 13px; color: #6B7791; margin-top: 10px; }
+    .errorlist { color: #C0392B; margin: 2px 0; padding-left: 16px; font-size: 13px; }
+  </style>
+</head>
+<body>
+<header>
+  <strong>Prévision de l'attrition</strong>
+  <a href="{% url 'client' %}">Un client</a>
+  <a href="{% url 'lot' %}">Campagne</a>
+  <a href="{% url 'historique' %}">Historique</a>
+  <a href="{% url 'surveillance' %}">Surveillance</a>
+</header>
+<main>
+  {% if erreur %}<div class="carte erreur"><strong>{{ erreur }}</strong></div>{% endif %}
+  {% block contenu %}{% endblock %}
+  <p class="avertissement">Outil d'aide à la décision : la décision de contacter un client reste à l'équipe marketing.</p>
+</main>
+</body>
+</html>

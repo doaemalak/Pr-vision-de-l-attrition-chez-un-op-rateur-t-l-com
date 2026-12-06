@@ -1,0 +1,47 @@
+donnees:
+  brut: data/raw/Telco-Customer-Churn.csv
+  prepare: data/prepare
+
+preparation:
+  part_validation: 0.20      # part des clients pour choisir le modele
+  part_test: 0.20            # part reservee a l'evaluation finale (utilisee une seule fois)
+  random_state: 42           # graine de tous les decoupages
+
+# Grille d'experimentations : 8 + 6 + 4 = 18 executions MLflow comparables (socle : au moins 15)
+entrainement:
+  regression_logistique:     # la reference simple
+    C: [0.01, 0.1, 1.0, 10.0]
+    class_weight: [null, balanced]
+  foret_aleatoire:
+    n_estimators: [200, 400]
+    max_depth: [5, 10, null]
+  gradient_boosting:
+    learning_rate: [0.05, 0.1]
+    max_depth: [2, 3]
+
+automl:
+  budget_secondes: 60        # temps accorde a FLAML
+  metrique: ap               # average precision = PR-AUC, adaptee aux classes desequilibrees
+
+# Campagne de retention : hypotheses du document d'analyse des besoins (section 9)
+campagne:
+  budget: 10000              # budget total de la campagne mensuelle, en $ (500 offres)
+  clients_base: 7043         # taille du portefeuille : sert a ramener le budget a la taille d'un jeu de test
+  cout_offre: 20             # cout d'une offre par client cible, en $
+  taux_marge: 0.30           # marge = MonthlyCharges x 30 %
+  duree_mois: 12             # duree conservee si l'offre reussit
+  taux_acceptation: 0.30     # part des clients a risque qui acceptent l'offre
+
+equite:
+  groupes: [gender, SeniorCitizen]
+  ecart_max: 0.10            # ecart de taux de ciblage au-dela duquel il faut justifier ou corriger
+
+surveillance:
+  seuil_psi: 0.20            # PSI > 0,2 : derive importante sur une variable
+  seuil_part_derive: 0.30    # alerte si plus de 30 % des variables derivent
+  min_observations: 50       # en dessous, pas assez de requetes pour conclure
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience: telco-churn
+  modele_enregistre: telco-churn

@@ -1,0 +1,244 @@
+[
+  {
+    "id": "surv",
+    "type": "tab",
+    "label": "Surveillance churn",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "s_inject",
+    "type": "inject",
+    "z": "surv",
+    "name": "Toutes les 60 s",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "60",
+    "once": true,
+    "onceDelay": 2,
+    "payload": "",
+    "payloadType": "date",
+    "x": 140,
+    "y": 100,
+    "wires": [
+      [
+        "s_http"
+      ]
+    ]
+  },
+  {
+    "id": "s_http",
+    "type": "http request",
+    "z": "surv",
+    "name": "API : /v1/surveillance/derive",
+    "method": "GET",
+    "ret": "obj",
+    "paytoqs": "ignore",
+    "url": "http://127.0.0.1:8000/v1/surveillance/derive",
+    "tls": "",
+    "persist": false,
+    "proxy": "",
+    "authType": "",
+    "senderr": true,
+    "headers": [
+      {
+        "keyType": "other",
+        "keyValue": "X-API-Key",
+        "valueType": "other",
+        "valueValue": "A_REMPLIR"
+      }
+    ],
+    "x": 370,
+    "y": 100,
+    "wires": [
+      [
+        "s_switch"
+      ]
+    ]
+  },
+  {
+    "id": "s_switch",
+    "type": "switch",
+    "z": "surv",
+    "name": "Dérive ?",
+    "property": "payload.alerte",
+    "propertyType": "msg",
+    "rules": [
+      {
+        "t": "true"
+      },
+      {
+        "t": "false"
+      }
+    ],
+    "checkall": "true",
+    "repair": false,
+    "outputs": 2,
+    "x": 580,
+    "y": 100,
+    "wires": [
+      [
+        "s_alerte"
+      ],
+      [
+        "s_stable"
+      ]
+    ]
+  },
+  {
+    "id": "s_alerte",
+    "type": "change",
+    "z": "surv",
+    "name": "Message d'alerte",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$now() & ' ALERTE DERIVE (modele v' & payload.version_modele & ') : ' & payload.message",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 760,
+    "y": 80,
+    "wires": [
+      [
+        "s_dbg_alerte",
+        "s_fichier"
+      ]
+    ]
+  },
+  {
+    "id": "s_dbg_alerte",
+    "type": "debug",
+    "z": "surv",
+    "name": "Alerte dérive",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 990,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "s_stable",
+    "type": "change",
+    "z": "surv",
+    "name": "Stable",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "'stable : ' & payload.message",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 760,
+    "y": 140,
+    "wires": [
+      [
+        "s_dbg_stable"
+      ]
+    ]
+  },
+  {
+    "id": "s_dbg_stable",
+    "type": "debug",
+    "z": "surv",
+    "name": "Données stables",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 990,
+    "y": 140,
+    "wires": []
+  },
+  {
+    "id": "s_catch",
+    "type": "catch",
+    "z": "surv",
+    "name": "API injoignable",
+    "scope": [
+      "s_http"
+    ],
+    "uncaught": false,
+    "x": 140,
+    "y": 220,
+    "wires": [
+      [
+        "s_panne"
+      ]
+    ]
+  },
+  {
+    "id": "s_panne",
+    "type": "change",
+    "z": "surv",
+    "name": "Horodater l'incident",
+    "rules": [
+      {
+        "t": "set",
+        "p": "payload",
+        "pt": "msg",
+        "to": "$now() & ' ALERTE service de prediction indisponible : ' & error.message",
+        "tot": "jsonata"
+      }
+    ],
+    "x": 380,
+    "y": 220,
+    "wires": [
+      [
+        "s_dbg_panne",
+        "s_fichier"
+      ]
+    ]
+  },
+  {
+    "id": "s_dbg_panne",
+    "type": "debug",
+    "z": "surv",
+    "name": "Alerte service",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 620,
+    "y": 260,
+    "wires": []
+  },
+  {
+    "id": "s_fichier",
+    "type": "file",
+    "z": "surv",
+    "name": "reports/alertes.log",
+    "filename": "C:\\Users\\douae\\mlops\\telco-churn-mlops\\reports\\alertes.log",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 830,
+    "y": 200,
+    "wires": [
+      []
+    ]
+  }
+]

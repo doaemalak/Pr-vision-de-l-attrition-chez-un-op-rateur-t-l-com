@@ -1,0 +1,8 @@
+{
+  "nom": "telco-churn",
+  "version": "1",
+  "alias": "challenger",
+  "famille": "gradient_boosting",
+  "run_id": "c273933674004d009e15c3612c6998ef",
+  "date": "2026-12-06T14:11:46"
+}

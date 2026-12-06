@@ -1,0 +1,19 @@
+{
+  "meilleur_estimateur": "rf",
+  "config": {
+    "n_estimators": 17,
+    "max_features": 0.16347742013280217,
+    "max_leaves": 51,
+    "criterion": "entropy"
+  },
+  "essais_temps_s": 0.04,
+  "pr_auc": 0.643,
+  "roc_auc": 0.8335,
+  "rappel_05": 0.492,
+  "f1_05": 0.5759,
+  "gain_net": 5153.7,
+  "rappel_k": 0.2112,
+  "precision_k": 0.79,
+  "k": 100,
+  "seuil_budget": 0.6507
+}

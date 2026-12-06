@@ -1,0 +1,49 @@
+{
+  "importance_globale": {
+    "Contract": 0.5569,
+    "tenure": 0.3378,
+    "InternetService": 0.2501,
+    "OnlineSecurity": 0.1989,
+    "MonthlyCharges": 0.1543,
+    "TechSupport": 0.1435,
+    "PaymentMethod": 0.133,
+    "TotalCharges": 0.1078,
+    "PaperlessBilling": 0.0773,
+    "MultipleLines": 0.0749,
+    "OnlineBackup": 0.0655,
+    "StreamingTV": 0.0516,
+    "StreamingMovies": 0.0198,
+    "SeniorCitizen": 0.019,
+    "Dependents": 0.0143,
+    "PhoneService": 0.0,
+    "Partner": 0.0,
+    "gender": 0.0,
+    "DeviceProtection": 0.0
+  },
+  "exemple_client_test_0": [
+    {
+      "variable": "Contract",
+      "libelle": "Contrat",
+      "valeur": "Two year",
+      "contribution": -1.0353,
+      "sens": "diminue",
+      "phrase": "Contrat : Two year (diminue le risque)"
+    },
+    {
+      "variable": "MonthlyCharges",
+      "libelle": "Facture mensuelle",
+      "valeur": "114.05",
+      "contribution": 0.3675,
+      "sens": "augmente",
+      "phrase": "Facture mensuelle : 114.05 (augmente le risque)"
+    },
+    {
+      "variable": "TotalCharges",
+      "libelle": "Total facturé",
+      "valeur": "8468.20",
+      "contribution": -0.3224,
+      "sens": "diminue",
+      "phrase": "Total facturé : 8468.20 (diminue le risque)"
+    }
+  ]
+}

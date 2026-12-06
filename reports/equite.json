@@ -1,0 +1,46 @@
+{
+  "gender": {
+    "par_groupe": {
+      "Female": {
+        "taux_ciblage": 0.0728,
+        "rappel": 0.2124
+      },
+      "Male": {
+        "taux_ciblage": 0.0693,
+        "rappel": 0.2155
+      }
+    },
+    "ecart_taux_ciblage": 0.0035,
+    "ecart_equalized_odds": 0.003,
+    "a_justifier": false,
+    "proxys_cramers_v": {
+      "PaymentMethod": 0.021,
+      "OnlineBackup": 0.017,
+      "InternetService": 0.016,
+      "MultipleLines": 0.015,
+      "StreamingMovies": 0.015
+    }
+  },
+  "SeniorCitizen": {
+    "par_groupe": {
+      "0": {
+        "taux_ciblage": 0.059,
+        "rappel": 0.2101
+      },
+      "1": {
+        "taux_ciblage": 0.1351,
+        "rappel": 0.2245
+      }
+    },
+    "ecart_taux_ciblage": 0.0762,
+    "ecart_equalized_odds": 0.0513,
+    "a_justifier": false,
+    "proxys_cramers_v": {
+      "InternetService": 0.264,
+      "TechSupport": 0.216,
+      "OnlineSecurity": 0.209,
+      "Dependents": 0.208,
+      "PaymentMethod": 0.19
+    }
+  }
+}
