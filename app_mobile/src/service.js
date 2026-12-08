@@ -64,7 +64,17 @@ export async function evaluer(api, nom, client) {
 }
 
 // Appelee au retour du reseau : envoie les demandes en attente, garde celles qui echouent encore.
-export async function envoyerFileAttente(api) {
+// Un seul envoi a la fois : le retour du reseau peut declencher plusieurs evenements tres rapproches,
+// et deux envois simultanes liraient la meme file et enverraient chaque demande deux fois.
+let envoiEnCours = null;
+
+export function envoyerFileAttente(api) {
+  if (envoiEnCours) return envoiEnCours.then(() => 0);
+  envoiEnCours = viderFile(api).finally(() => { envoiEnCours = null; });
+  return envoiEnCours;
+}
+
+async function viderFile(api) {
   const file = await lire(CLE_FILE);
   const restantes = [];
   let envoyees = 0;

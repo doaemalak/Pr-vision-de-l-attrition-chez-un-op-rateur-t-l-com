@@ -3,9 +3,10 @@
 | Élément | Valeur |
 |---|---|
 | Jeu | Telco Customer Churn (IBM Sample Data Sets) |
-| Source | Kaggle : <https://www.kaggle.com/datasets/blastchar/telco-customer-churn> (copie publique d'IBM : dépôt GitHub `IBM/telco-customer-churn-on-icp4d`, fichier `data/Telco-Customer-Churn.csv`) |
-| Licence | Données d'exemple publiées par IBM ; licence indiquée sur la page Kaggle — à recopier ici le jour du téléchargement |
-| Date de téléchargement | 6 décembre 2026 (copie IBM GitHub, 970 457 octets, 7 043 lignes) |
+| Source | Dépôt GitHub d'IBM `IBM/telco-customer-churn-on-icp4d`, fichier `data/Telco-Customer-Churn.csv` (<https://github.com/IBM/telco-customer-churn-on-icp4d>, version du 30 septembre 2019, commit `1fd6fd7090`). Le même jeu est republié sur Kaggle (<https://www.kaggle.com/datasets/blastchar/telco-customer-churn>) |
+| Licence | **Apache 2.0**, licence du dépôt IBM d'où provient notre copie : utilisation, modification et redistribution autorisées, y compris à des fins pédagogiques, à condition de citer la source et de conserver la licence. Il s'agit de données d'exemple fictives créées par IBM, pas de vrais clients |
+| Date de téléchargement | 6 décembre 2026 (970 457 octets, 7 043 lignes) |
+| Contrôle d'intégrité | empreinte Git `3de7a612d1609f25f21a455bda77948729369002`, identique à celle du fichier du dépôt IBM (`git hash-object data/raw/Telco-Customer-Churn.csv`) |
 | Volume | 7 043 clients × 21 colonnes ; cible `Churn` (Yes/No), environ 26,5 % de Yes |
 | Fichier attendu | `data/raw/Telco-Customer-Churn.csv` |
 
